@@ -87,6 +87,11 @@ class SecurityEvent extends Model
         return $this->blocked && (!$this->blocked_until || $this->blocked_until->isFuture());
     }
 
+    public function isResolved(): bool
+    {
+        return (bool) $this->is_resolved;
+    }
+
     public function resolve(string $resolutionNotes, ?int $resolvedBy = null): void
     {
         $this->update([

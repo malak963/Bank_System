@@ -37,4 +37,14 @@ enum BillStatus: string
             self::REFUNDED => 'orange',
         };
     }
+
+    public function canPay(): bool
+    {
+        return in_array($this, [self::PENDING, self::SCHEDULED, self::FAILED]);
+    }
+
+    public function canCancel(): bool
+    {
+        return in_array($this, [self::PENDING, self::SCHEDULED]);
+    }
 }
